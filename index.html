@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Airport Location Lab</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      max-width: 440px;
+      margin: 30px auto;
+      padding: 24px;
+      background: #1d293b;
+      border-radius: 16px;
+    }
+    h1 { font-size: 23px; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 7px 0 14px;
+      border: 1px solid #526078;
+      border-radius: 8px;
+      background: #101827;
+      color: white;
+    }
+    button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 8px;
+      background: #3685ff;
+      color: white;
+      font-weight: bold;
+    }
+    .status { color: #73e0a1; }
+    .note { color: #b9c5d8; font-size: 13px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📍 Airport Location Lab</h1>
+    <p>Fixed test coordinates</p>
+
+    <label>Latitude</label>
+    <input id="lat" type="number" step="any" value="17.240556">
+
+    <label>Longitude</label>
+    <input id="lon" type="number" step="any" value="78.428872">
+
+    <button onclick="saveLocation()">Save Test Location</button>
+    <button onclick="loadLocation()">Load Saved Location</button>
+
+    <h3>Test Status</h3>
+    <p id="status" class="status">Not started</p>
+    <p id="coordinates">No coordinates loaded</p>
+
+    <p class="note">
+      This app stores simulated coordinates locally.
+      It does not modify the iPhone's system GPS or WhatsApp location.
+    </p>
+  </div>
+
+  <script>
+    function saveLocation() {
+      const lat = Number(document.getElementById("lat").value);
+      const lon = Number(document.getElementById("lon").value);
+
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) ||
+          lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+        alert("Enter valid coordinates.");
+        return;
+      }
+
+      localStorage.setItem("testLocation", JSON.stringify({lat, lon}));
+      loadLocation();
+    }
+
+    function loadLocation() {
+      const saved = localStorage.getItem("testLocation");
+
+      if (!saved) {
+        document.getElementById("status").textContent = "No saved location";
+        return;
+      }
+
+      const location = JSON.parse(saved);
+
+      document.getElementById("lat").value = location.lat;
+      document.getElementById("lon").value = location.lon;
+      document.getElementById("coordinates").textContent =
+        location.lat + ", " + location.lon;
+      document.getElementById("status").textContent =
+        "Saved test location loaded ✓";
+    }
+
+    loadLocation();
+  </script>
+</body>
+</html>
